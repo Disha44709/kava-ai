@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/stress/
+.streamlit/secrets.toml
+video_raw/

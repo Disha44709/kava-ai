@@ -1,0 +1,28 @@
+{
+  "cases": 100,
+  "seed": 2026,
+  "invoice_agent": {
+    "planted_issues": 142,
+    "detected": 142,
+    "missed": 0,
+    "false_alarms": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "exact_amount_on_detected": 1.0,
+    "clean_cases": 21,
+    "clean_cases_with_false_alarm": 0,
+    "median_ms_per_case": 775.0
+  },
+  "speccheck_agent": {
+    "parameters": 709,
+    "correct_status": 709,
+    "accuracy": 1.0,
+    "confusion": {
+      "COMPLIANT->COMPLIANT": 403,
+      "MISSING->MISSING": 140,
+      "NON_COMPLIANT->NON_COMPLIANT": 166
+    }
+  },
+  "examples_missed": [],
+  "examples_false_alarms": []
+}
