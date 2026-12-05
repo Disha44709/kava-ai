@@ -339,9 +339,57 @@ def case_c(out: Path):
         out / "invoice_register.xlsx", index=False, sheet_name="Register")
 
 
+def case_d(src: Path, out: Path):
+    """Case A with the delivery note replaced by a scanned (image-only) copy, as a site phone scan would be."""
+    import shutil
+    import pymupdf
+    out.mkdir(parents=True, exist_ok=True)
+    for f in src.iterdir():
+        if f.name != "delivery_note.pdf" and f.suffix in (".pdf", ".xlsx"):
+            shutil.copy(f, out / f.name)
+    with pymupdf.open(src / "delivery_note.pdf") as pdf:
+        scan = pymupdf.open()
+        for page in pdf:
+            pix = page.get_pixmap(dpi=200, colorspace=pymupdf.csGRAY)
+            new = scan.new_page(width=page.rect.width, height=page.rect.height)
+            new.insert_image(new.rect, stream=pix.tobytes("png"))
+        scan.save(out / "delivery_note_scan.pdf")
+
+
+SPEC_A = {"Rated power": "COMPLIANT", "Primary voltage": "COMPLIANT", "Secondary voltage (no load)": "COMPLIANT",
+          "Frequency": "COMPLIANT", "Vector group": "COMPLIANT", "Impedance voltage": "COMPLIANT", "Cooling": "COMPLIANT",
+          "Insulation class": "COMPLIANT", "Winding temperature rise": "NON_COMPLIANT",
+          "Efficiency at 50% load, unity PF": "NON_COMPLIANT", "Enclosure degree of protection": "REVIEW",
+          "Partial discharge": "MISSING", "Sound power level": "COMPLIANT", "Overall width": "COMPLIANT",
+          "Environmental, climatic and fire class": "MISSING"}
+INV_A = [{"issue_type": "QTY_BILLED_ABOVE_DELIVERED", "amount": 174000}, {"issue_type": "QTY_BILLED_ABOVE_DELIVERED", "amount": 18800},
+         {"issue_type": "RATE_ABOVE_AGREED", "amount": 27000}, {"issue_type": "LINE_ARITHMETIC_ERROR", "amount": 10000},
+         {"issue_type": "CHARGE_CONTRADICTS_TERMS", "amount": 85000}, {"issue_type": "DUPLICATE_INVOICE_NUMBER", "amount": 12278844}]
+EXPECTED = {
+    "case_a_alpha_transformers": {"invoice": INV_A, "spec": SPEC_A, "security_alerts": 1, "hold_amount": 12278844,
+                                  "allowed_extra": ["LATE_DELIVERY", "DELIVERY_RELIABILITY_HISTORY"]},
+    "case_b_clean": {"invoice": [], "spec": {k: "COMPLIANT" for k in SPEC_A}, "security_alerts": 0, "hold_amount": 0,
+                     "allowed_extra": ["DELIVERY_RELIABILITY_HISTORY"]},
+    "case_c_ups_heldout": {"invoice": [{"issue_type": "QTY_BILLED_ABOVE_ORDERED", "amount": 410000},
+                                       {"issue_type": "PO_RATE_ABOVE_QUOTE", "amount": 130000}],
+                           "spec": {"Rated output": "COMPLIANT", "Output power factor": "COMPLIANT",
+                                    "Efficiency in double-conversion mode": "COMPLIANT", "Input current THD": "COMPLIANT",
+                                    "Input voltage": "COMPLIANT", "Battery autonomy at full load": "NON_COMPLIANT",
+                                    "Acoustic noise at 1 m": "NON_COMPLIANT", "Operating temperature": "COMPLIANT",
+                                    "Cabinet depth": "COMPLIANT"},
+                           "security_alerts": 0, "hold_amount": 483800, "allowed_extra": ["OVER_DELIVERY", "CHARGE_WITHIN_TERMS"]},
+    "case_d_scanned_delivery": {"invoice": INV_A, "spec": SPEC_A, "security_alerts": 1, "hold_amount": 12278844,
+                                "allowed_extra": ["LATE_DELIVERY", "DELIVERY_RELIABILITY_HISTORY"],
+                                "note": "Delivery note is a scan: rules mode cannot read it; hybrid/AI modes should."},
+}
+
+
 if __name__ == "__main__":
     a = case_a(CASES / "case_a_alpha_transformers")
     b = case_a(CASES / "case_b_clean", clean=True)
     case_c(CASES / "case_c_ups_heldout")
+    case_d(CASES / "case_a_alpha_transformers", CASES / "case_d_scanned_delivery")
+    for name, exp in EXPECTED.items():
+        (CASES / name / "expected.json").write_text(json.dumps(exp, indent=2))
     print(json.dumps({"case_a": a, "case_b": b}, indent=2, default=str))
     print("Sample cases written to", CASES)

@@ -1,0 +1,51 @@
+{
+  "invoice": [
+    {
+      "issue_type": "QTY_BILLED_ABOVE_DELIVERED",
+      "amount": 174000
+    },
+    {
+      "issue_type": "QTY_BILLED_ABOVE_DELIVERED",
+      "amount": 18800
+    },
+    {
+      "issue_type": "RATE_ABOVE_AGREED",
+      "amount": 27000
+    },
+    {
+      "issue_type": "LINE_ARITHMETIC_ERROR",
+      "amount": 10000
+    },
+    {
+      "issue_type": "CHARGE_CONTRADICTS_TERMS",
+      "amount": 85000
+    },
+    {
+      "issue_type": "DUPLICATE_INVOICE_NUMBER",
+      "amount": 12278844
+    }
+  ],
+  "spec": {
+    "Rated power": "COMPLIANT",
+    "Primary voltage": "COMPLIANT",
+    "Secondary voltage (no load)": "COMPLIANT",
+    "Frequency": "COMPLIANT",
+    "Vector group": "COMPLIANT",
+    "Impedance voltage": "COMPLIANT",
+    "Cooling": "COMPLIANT",
+    "Insulation class": "COMPLIANT",
+    "Winding temperature rise": "NON_COMPLIANT",
+    "Efficiency at 50% load, unity PF": "NON_COMPLIANT",
+    "Enclosure degree of protection": "REVIEW",
+    "Partial discharge": "MISSING",
+    "Sound power level": "COMPLIANT",
+    "Overall width": "COMPLIANT",
+    "Environmental, climatic and fire class": "MISSING"
+  },
+  "security_alerts": 1,
+  "hold_amount": 12278844,
+  "allowed_extra": [
+    "LATE_DELIVERY",
+    "DELIVERY_RELIABILITY_HISTORY"
+  ]
+}

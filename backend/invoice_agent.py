@@ -127,7 +127,7 @@ def investigate(quotation: Optional[Document], purchase_order: Optional[Document
     details["po_number"] = po_no
     for d, labels in ((invoice, ("po reference", "po ref", "po no", "po number", "buyer order no", "order no", "purchase order")),
                       (delivery_note, ("po reference", "po ref", "against po", "po no", "order no", "purchase order"))):
-        if d is None or not po_no:
+        if d is None or not po_no or (d.scanned and not d.kv):
             continue
         kv = d.get_field(*labels)
         if kv is None:
@@ -146,7 +146,18 @@ def investigate(quotation: Optional[Document], purchase_order: Optional[Document
                          "delivery_lines": len(dn_items), "quotation_lines": len(q_items)}
     if not inv_items:
         b.add("EXTRACTION_FAILED", f"No line-item table could be read from {invoice.name}.", "HIGH", [], 1.0,
-              "Check the file is a text PDF with a line-item table, or enable the LLM extractor.")
+              "Check the file, or enable the AI reader (GEMINI_API_KEY) for scans and unusual layouts.")
+    if not po_items:
+        b.add("PO_UNREADABLE", f"No line items could be read from {purchase_order.name}, so invoice lines cannot be "
+              "matched to the order. No line was flagged as 'not on PO' because of this.", "HIGH", [], 1.0,
+              "Provide a readable PO, or enable the AI reader for scans and unusual layouts.")
+        inv_items = []
+    if delivery_note is not None and not dn_items:
+        why = "it is a scanned image with no text layer" if delivery_note.scanned else "no line-item table was recognised"
+        b.add("DELIVERY_NOTE_UNREADABLE", f"{delivery_note.name} could not be read ({why}), so delivered quantities "
+              "were NOT checked. Lines are not flagged as undelivered because of this.", "MEDIUM", [], 1.0,
+              "Check delivered quantities by hand, or enable the AI reader (GEMINI_API_KEY) to read scans.")
+        delivery_note = None
 
     # ---- line-by-line three-way match ----------------------------------------------
     for it in inv_items:

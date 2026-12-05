@@ -1,0 +1,72 @@
+{
+  "provider": "deterministic rules (no LLM)",
+  "modes_skipped_no_ai_key": [
+    "hybrid",
+    "ai"
+  ],
+  "cases": 4,
+  "stress_cases": 0,
+  "scan_fraction": 0.4,
+  "results": {
+    "rules": {
+      "cases": 4,
+      "expected": 14,
+      "found": 12,
+      "missed": 2,
+      "false_alarms": 0,
+      "unsupported": 0,
+      "ai_proposals_kept": 0,
+      "findings": 33,
+      "review": 2,
+      "spec_ok": 54,
+      "spec_total": 54,
+      "hold_ok": 4,
+      "hold_checked": 4,
+      "recall": 0.8571,
+      "spec_accuracy": 1.0,
+      "review_rate": 0.061,
+      "median_ms_per_case": 1394.7,
+      "ai_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "per_case": {
+        "case_a_alpha_transformers": {
+          "found": 6,
+          "expected": 6,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_b_clean": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_c_ups_heldout": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_d_scanned_delivery": {
+          "found": 4,
+          "expected": 6,
+          "missed": [
+            "QTY_BILLED_ABOVE_DELIVERED",
+            "QTY_BILLED_ABOVE_DELIVERED"
+          ],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        }
+      }
+    }
+  }
+}

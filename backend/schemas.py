@@ -27,6 +27,8 @@ class Evidence(BaseModel):
     row: Optional[int] = None
     bbox: Optional[list[float]] = Field(default=None, description="PDF bounding box [x0, y0, x1, y1] in points")
     verified: Optional[bool] = Field(default=None, description="Set by the Red Team verifier after re-reading the source")
+    verified_by: Optional[str] = Field(default=None, description="How it was confirmed: text layer, ocr (scanned page) or sheet row")
+    read_by: str = Field(default="rules", description="Who extracted the value: rules or ai")
 
 
 class Calculation(BaseModel):
@@ -110,6 +112,9 @@ class CaseReport(BaseModel):
     limitations: list[str] = []
     action_log: list[ActionLogEntry] = []
     model: str = ""
+    mode: str = "rules"
+    ai_usage: dict[str, Any] = {}
+    rejected_ai_proposals: list[Finding] = []
     runtime_ms: float = 0.0
 
     def all_findings(self) -> list[Finding]:

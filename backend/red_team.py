@@ -17,7 +17,9 @@ from decimal import Decimal
 
 import pymupdf
 
-from .extract import Document
+from typing import Optional
+
+from .extract import Document, locate, ocr_page_text
 from .normalize import clean
 from .schemas import AgentResult, Evidence, Finding, RedTeamReview
 
@@ -44,35 +46,32 @@ def _squash(s: str) -> str:
     return re.sub(r"\s+", "", s or "").lower()
 
 
-def _verify_evidence(e: Evidence, docs: dict[str, Document]) -> tuple[bool, str]:
+def _verify_evidence(e: Evidence, docs: dict[str, Document]) -> tuple[Optional[bool], str]:
+    """True = confirmed, False = not found (challenge), None = cannot be checked automatically (scan, no OCR)."""
     d = docs.get(e.document)
     if d is None:
         return False, f"source document '{e.document}' not in this case"
-    needle = _squash(e.extracted_text)
-    if not needle:
+    if not clean(e.extracted_text):
         return False, "empty quote"
     if e.sheet is not None:
         df = d.frames.get(e.sheet)
         if df is None or e.row is None or not (2 <= e.row <= len(df) + 1):
             return False, f"sheet '{e.sheet}' row {e.row} not found"
         row_text = " | ".join(str(v) for v in df.iloc[e.row - 2].tolist())
-        return (_squash(row_text) == needle or needle in _squash(row_text)), "row re-read"
-    pages = [e.page] if e.page else list(range(1, len(d.pages) + 1))
-    for p in pages:
-        if 1 <= p <= len(d.pages) and needle in _squash(d.pages[p - 1]):
-            if e.bbox is None and d.kind == "pdf":
-                try:
-                    with pymupdf.open(d.path) as pdf:
-                        hits = pdf[p - 1].search_for(clean(e.extracted_text)[:80])
-                        if hits:
-                            r = hits[0]
-                            for h in hits[1:]:
-                                if abs(h.y0 - r.y1) < 20:
-                                    r |= h
-                            e.bbox = [r.x0, r.y0, r.x1, r.y1]
-                except Exception:
-                    pass
-            return True, f"found on page {p}"
+        ok = _squash(e.extracted_text) in _squash(row_text)
+        e.verified_by = "sheet" if ok else None
+        return ok, "row re-read"
+    found, bbox, method = locate(d, e.page, e.extracted_text, want_bbox=e.bbox is None)
+    if found:
+        e.verified_by = method
+        if e.bbox is None and bbox:
+            e.bbox = bbox
+        return True, "confirmed by OCR of the scanned page (independent of the AI reader)" if method == "ocr" else f"found on page {e.page or '?'}"
+    if d.scanned:
+        if ocr_page_text(d, e.page or 1) is None:
+            return None, "scanned page and no OCR available: check the page image by eye"
+        return None, ("OCR could not confirm this value on the scan (OCR misses some table cells, so this is either "
+                      "an OCR miss or an AI misread): check the page image by eye")
     return False, "quoted text not found at the cited location"
 
 
@@ -85,12 +84,19 @@ def review(findings: list[Finding], docs: dict[str, Document]) -> AgentResult:
         stats["findings_reviewed"] += 1
         notes: list[str] = []
         ok = True
+        unverifiable = False
         for e in f.evidence:
             stats["evidence_checked"] += 1
             good, why = _verify_evidence(e, docs)
             e.verified = good
             if good:
                 stats["evidence_verified"] += 1
+                if e.verified_by == "ocr":
+                    stats["verified_by_ocr"] = stats.get("verified_by_ocr", 0) + 1
+                    notes.append(f"{e.document} ({e.location}): {why}")
+            elif good is None:
+                unverifiable = True
+                notes.append(f"{e.document} ({e.location}): {why}")
             else:
                 ok = False
                 notes.append(f"evidence in {e.document} ({e.location}) could not be confirmed: {why}")
@@ -111,12 +117,18 @@ def review(findings: list[Finding], docs: dict[str, Document]) -> AgentResult:
             else:
                 ok = False
                 notes.append("calculation does not reproduce the stated amount")
-        if not f.evidence and f.issue_type not in ("MISSING_DOCUMENT", "EXTRACTION_FAILED"):
+        if not f.evidence and f.issue_type not in ("MISSING_DOCUMENT", "EXTRACTION_FAILED", "PO_UNREADABLE", "DELIVERY_NOTE_UNREADABLE",
+                                                         "AI_VALUE_UNCONFIRMED", "AI_VALUES_NOT_CHECKABLE", "AI_READ_FAILED"):
             verdict = "NEEDS_HUMAN_REVIEW"
             notes.append("finding has no source evidence; it must not be presented as verified")
             f.status = "REVIEW"
             f.evidence_complete = False
             f.human_review_required = True
+        elif ok and unverifiable:
+            verdict = "NEEDS_HUMAN_REVIEW"
+            f.status = "REVIEW"
+            f.human_review_required = True
+            f.confidence = round(min(f.confidence, 0.75), 3)
         elif ok:
             verdict = "ACCEPTED"
             if f.evidence:

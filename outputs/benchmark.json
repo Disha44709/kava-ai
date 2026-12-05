@@ -1,33 +1,39 @@
 {
   "model": "deterministic rules (no LLM)",
+  "mode": "rules",
   "runs_per_case": 10,
   "cases": {
     "case_a_alpha_transformers": {
-      "median_ms": 1270.5,
-      "min_ms": 1209.7,
-      "max_ms": 1710.3,
+      "median_ms": 1479.3,
+      "min_ms": 1413.0,
+      "max_ms": 1904.3,
       "status": "REQUIRES_REVIEW",
-      "headline": "Hold ₹1,22,78,844 of ₹1,22,78,844 · 6 commercial issue(s) · 5 of 15 spec parameters need action · 1 security alert(s)"
+      "headline": "Hold ₹1,22,78,844 of ₹1,22,78,844 · 6 commercial issue(s) · 5 of 15 spec parameters need action · 1 security alert(s)",
+      "ai_usage": {}
     },
     "case_b_clean": {
-      "median_ms": 1290.4,
-      "min_ms": 1208.0,
-      "max_ms": 1408.6,
+      "median_ms": 1465.9,
+      "min_ms": 1382.1,
+      "max_ms": 1497.8,
       "status": "CLEAR",
-      "headline": "Invoice ₹1,21,34,884 reconciles · 0 commercial issue(s) · 0 of 15 spec parameters need action"
+      "headline": "Invoice ₹1,21,34,884 reconciles · 0 commercial issue(s) · 0 of 15 spec parameters need action",
+      "ai_usage": {}
     },
     "case_c_ups_heldout": {
-      "median_ms": 1167.3,
-      "min_ms": 1078.9,
-      "max_ms": 1240.5,
+      "median_ms": 1256.6,
+      "min_ms": 1223.8,
+      "max_ms": 1352.9,
       "status": "ISSUES_FOUND",
-      "headline": "Hold ₹4,83,800 of ₹1,25,71,720 · 3 commercial issue(s) · 2 of 9 spec parameters need action"
+      "headline": "Hold ₹4,83,800 of ₹1,25,71,720 · 3 commercial issue(s) · 2 of 9 spec parameters need action",
+      "ai_usage": {}
+    },
+    "case_d_scanned_delivery": {
+      "median_ms": 1617.5,
+      "min_ms": 1445.6,
+      "max_ms": 1896.7,
+      "status": "REQUIRES_REVIEW",
+      "headline": "Hold ₹1,22,78,844 of ₹1,22,78,844 · 5 commercial issue(s) · 5 of 15 spec parameters need action · 1 security alert(s)",
+      "ai_usage": {}
     }
-  },
-  "llm_usage": {
-    "calls": 0,
-    "input_chars": 0,
-    "output_chars": 0,
-    "seconds": 0.0
   }
 }

@@ -11,7 +11,7 @@
     "exact_amount_on_detected": 1.0,
     "clean_cases": 21,
     "clean_cases_with_false_alarm": 0,
-    "median_ms_per_case": 775.0
+    "median_ms_per_case": 887.0
   },
   "speccheck_agent": {
     "parameters": 709,
