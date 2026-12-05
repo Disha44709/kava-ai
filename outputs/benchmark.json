@@ -1,0 +1,33 @@
+{
+  "model": "deterministic rules (no LLM)",
+  "runs_per_case": 10,
+  "cases": {
+    "case_a_alpha_transformers": {
+      "median_ms": 1270.5,
+      "min_ms": 1209.7,
+      "max_ms": 1710.3,
+      "status": "REQUIRES_REVIEW",
+      "headline": "Hold ₹1,22,78,844 of ₹1,22,78,844 · 6 commercial issue(s) · 5 of 15 spec parameters need action · 1 security alert(s)"
+    },
+    "case_b_clean": {
+      "median_ms": 1290.4,
+      "min_ms": 1208.0,
+      "max_ms": 1408.6,
+      "status": "CLEAR",
+      "headline": "Invoice ₹1,21,34,884 reconciles · 0 commercial issue(s) · 0 of 15 spec parameters need action"
+    },
+    "case_c_ups_heldout": {
+      "median_ms": 1167.3,
+      "min_ms": 1078.9,
+      "max_ms": 1240.5,
+      "status": "ISSUES_FOUND",
+      "headline": "Hold ₹4,83,800 of ₹1,25,71,720 · 3 commercial issue(s) · 2 of 9 spec parameters need action"
+    }
+  },
+  "llm_usage": {
+    "calls": 0,
+    "input_chars": 0,
+    "output_chars": 0,
+    "seconds": 0.0
+  }
+}

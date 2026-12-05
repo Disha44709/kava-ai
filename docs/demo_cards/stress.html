@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset='utf-8'><style>*{margin:0;box-sizing:border-box}body{width:1440px;height:900px;overflow:hidden;font-family:Inter,'DejaVu Sans',sans-serif}
+.dark{background:#14213D;color:#F7F5F0}.paper{background:#F7F5F0;color:#14213D}
+.wrap{padding:110px 120px;height:900px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.eb{font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#FF8A4C;font-weight:700}
+h1{font-size:96px;font-weight:800;letter-spacing:-.02em}h2{font-size:52px;font-weight:800;line-height:1.15}
+p{font-size:30px;line-height:1.45;color:#C9D3E3}.paper p{color:#4A5568}
+.fade{animation:f .8s ease-out both}.d2{animation-delay:.5s}.d3{animation-delay:1s}.d4{animation-delay:1.5s}
+@keyframes f{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.card{background:#fff;border:2px solid #D6D0C4;border-radius:16px;padding:26px 30px}
+.big{font-size:64px;font-weight:800;color:#1A7F37}.card p{font-size:22px}
+pre{font-family:'DejaVu Sans Mono',monospace;font-size:17px;line-height:1.5;color:#E6EDF7;background:#0E1830;border-radius:16px;padding:26px 30px;white-space:pre-wrap}
+</style></head><body class='paper'><div class='wrap'><div class='eb' style='color:#E8590C'>Accuracy · 100 random cases it had never seen</div>
+<h2 class='fade'>Stress test: random items, prices, column names and 0–3 planted errors per case</h2>
+<div class='grid'>
+<div class='card fade d2'><div class='big'>142 / 142</div><p>planted invoice errors found, every amount exact</p></div>
+<div class='card fade d2'><div class='big'>0</div><p>false alarms, including 21 clean cases</p></div>
+<div class='card fade d3'><div class='big'>709 / 709</div><p>spec parameters labelled correctly</p></div>
+<div class='card fade d3'><div class='big' style='color:#14213D'>1.2 s · ₹0</div><p>per full case, no LLM needed · 26 automated tests</p></div></div></div><script></script></body></html>
