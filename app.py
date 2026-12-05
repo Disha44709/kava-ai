@@ -46,6 +46,12 @@ def kpi(col, label: str, value: str, color: str = "#101828"):
                  unsafe_allow_html=True)
 
 
+def clear_uploaded_files():
+    st.session_state["upload_widget_generation"] += 1
+    st.session_state.pop("report", None)
+    st.session_state.pop("docs", None)
+
+
 @st.cache_data(show_spinner=False)
 def render_region(path: str, page: int, boxes: tuple, zoom: float = 2.0) -> bytes:
     """Render the part of a PDF page around the evidence boxes, with the boxes highlighted."""
@@ -81,7 +87,12 @@ with st.sidebar:
         st.caption(" · ".join(p.name for p, _, _ in files))
         case_id = case
     else:
-        ups = st.file_uploader("PDF / XLSX / CSV", type=["pdf", "xlsx", "xls", "csv"], accept_multiple_files=True)
+        st.session_state.setdefault("upload_widget_generation", 0)
+        ups = st.file_uploader("PDF / XLSX / CSV", type=["pdf", "xlsx", "xls", "csv"],
+                               accept_multiple_files=True,
+                               key=f"uploaded_files_{st.session_state['upload_widget_generation']}")
+        if ups:
+            st.button("Clear uploads & results", on_click=clear_uploaded_files, width="stretch")
         tmp = Path(tempfile.gettempdir()) / "procurex_uploads"
         tmp.mkdir(exist_ok=True)
         for u in ups or []:
