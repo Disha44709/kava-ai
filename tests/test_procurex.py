@@ -23,17 +23,17 @@ CASES = ROOT / "data" / "cases"
 
 @pytest.fixture(scope="module")
 def case_a():
-    return run_case("a", load_case(case_files(CASES / "case_a_alpha_transformers")))
+    return run_case("a", load_case(case_files(CASES / "case_a_alpha_transformers")), mode="rules")
 
 
 @pytest.fixture(scope="module")
 def case_b():
-    return run_case("b", load_case(case_files(CASES / "case_b_clean")))
+    return run_case("b", load_case(case_files(CASES / "case_b_clean")), mode="rules")
 
 
 @pytest.fixture(scope="module")
 def case_c():
-    return run_case("c", load_case(case_files(CASES / "case_c_ups_heldout")))
+    return run_case("c", load_case(case_files(CASES / "case_c_ups_heldout")), mode="rules")
 
 
 def _findings(rep, agent):
@@ -173,7 +173,7 @@ def test_safe_eval_rejects_code():
 # ---------- robustness ----------
 def test_missing_documents_are_reported():
     docs = [load_document(CASES / "case_a_alpha_transformers" / "invoice.pdf")]
-    rep = run_case("partial", docs)
+    rep = run_case("partial", docs, mode="rules")
     types = {f.issue_type for a in rep.agents for f in a.findings}
     assert "MISSING_DOCUMENT" in types
 
@@ -204,7 +204,7 @@ def test_mcp_tools_callable():
             names = {t.name for t in await c.list_tools()}
             assert {"investigate_invoice", "check_spec_compliance", "run_procurex_case",
                     "scan_document_for_injection", "assess_supplier_delivery"} <= names
-            r = await c.call_tool("run_procurex_case", {"case_dir": str(CASES / "case_c_ups_heldout")})
+            r = await c.call_tool("run_procurex_case", {"case_dir": str(CASES / "case_c_ups_heldout"), "mode": "rules"})
             data = r.data if r.data is not None else r.structured_content
             assert data["money"]["hold_amount"] == 483800.0
     asyncio.run(go())

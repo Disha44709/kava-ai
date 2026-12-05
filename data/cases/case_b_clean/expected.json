@@ -1,0 +1,25 @@
+{
+  "invoice": [],
+  "spec": {
+    "Rated power": "COMPLIANT",
+    "Primary voltage": "COMPLIANT",
+    "Secondary voltage (no load)": "COMPLIANT",
+    "Frequency": "COMPLIANT",
+    "Vector group": "COMPLIANT",
+    "Impedance voltage": "COMPLIANT",
+    "Cooling": "COMPLIANT",
+    "Insulation class": "COMPLIANT",
+    "Winding temperature rise": "COMPLIANT",
+    "Efficiency at 50% load, unity PF": "COMPLIANT",
+    "Enclosure degree of protection": "COMPLIANT",
+    "Partial discharge": "COMPLIANT",
+    "Sound power level": "COMPLIANT",
+    "Overall width": "COMPLIANT",
+    "Environmental, climatic and fire class": "COMPLIANT"
+  },
+  "security_alerts": 0,
+  "hold_amount": 0,
+  "allowed_extra": [
+    "DELIVERY_RELIABILITY_HISTORY"
+  ]
+}

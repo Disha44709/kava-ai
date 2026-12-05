@@ -28,6 +28,7 @@ class Cell:
     bbox: Optional[list[float]] = None
     sheet: Optional[str] = None
     row: Optional[int] = None
+    source: str = "rules"
 
 
 @dataclass
@@ -45,6 +46,7 @@ class KV:
     value: str
     page: int
     line: str
+    source: str = "rules"
 
 
 @dataclass
@@ -59,6 +61,15 @@ class Document:
     frames: dict[str, pd.DataFrame] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     blocks: list[tuple[int, str]] = field(default_factory=list)  # (page, paragraph text) for PDFs
+    extraction: str = "rules"  # rules | ai | rules+ai | none
+    ai_raw: Optional[dict] = None
+    ai_texts: set = field(default_factory=set)
+    _ocr: dict = field(default_factory=dict)
+
+    @property
+    def scanned(self) -> bool:
+        """PDF without a text layer (image-only / scanned)."""
+        return self.kind == "pdf" and not any(p.strip() for p in self.pages)
 
     # ---- helpers -------------------------------------------------------
     def evidence(self, text: str, page: Optional[int] = None, bbox=None, location: str | None = None,
@@ -69,12 +80,16 @@ class Document:
             else:
                 location = f"page {page}" if page else "document"
         return Evidence(document=self.name, location=location, extracted_text=clean(text), page=page,
-                        bbox=bbox, sheet=sheet, row=row)
+                        bbox=bbox, sheet=sheet, row=row,
+                        read_by="ai" if clean(text) in self.ai_texts else "rules")
 
     def cell_evidence(self, cell: Cell, table: ExtractedTable, row_idx: int, col_name: str) -> Evidence:
         if cell.sheet is not None:
             return self.evidence(cell.text, sheet=cell.sheet, row=cell.row)
-        loc = f"page {cell.page}, table {table.index + 1}, row {row_idx + 1}, column '{col_name}'"
+        if cell.source == "ai":
+            loc = f"page {cell.page or '?'}, row {row_idx + 1}, column '{col_name}' (read by AI)"
+        else:
+            loc = f"page {cell.page}, table {table.index + 1}, row {row_idx + 1}, column '{col_name}'"
         return self.evidence(cell.text, page=cell.page, bbox=cell.bbox, location=loc)
 
     def get_field(self, *labels: str) -> Optional[KV]:
@@ -305,3 +320,111 @@ def summary_values(doc: Document) -> dict[str, tuple[object, Evidence]]:
                 if key == "tax" and rate:
                     out["tax_rate"] = (parse_number(rate.group(1)), doc.evidence(line, page=pno))
     return out
+
+
+# ---- locating quoted text (shared by the AI reader and the Red Team) ---------
+import glob as _glob
+import os as _os
+
+
+def _tessdata() -> Optional[str]:
+    if _os.getenv("TESSDATA_PREFIX"):
+        return _os.getenv("TESSDATA_PREFIX")
+    hits = sorted(_glob.glob("/usr/share/tesseract-ocr/*/tessdata") + _glob.glob("/usr/share/tessdata")
+                  + _glob.glob("/opt/homebrew/share/tessdata") + _glob.glob("/usr/local/share/tessdata")
+                  + _glob.glob("C:/Program Files/Tesseract-OCR/tessdata"))
+    return hits[-1] if hits else None
+
+
+def _ocr(doc: "Document", page: int):
+    """OCR one page of a scanned PDF with Tesseract (if installed). Cached: (text, words) or None."""
+    if page in doc._ocr:
+        return doc._ocr[page]
+    res = None
+    td = _tessdata()
+    if td:
+        try:
+            with pymupdf.open(doc.path) as pdf:
+                pg = pdf[page - 1]
+                tp = pg.get_textpage_ocr(full=True, dpi=200, tessdata=td)
+                res = (tp.extractText(), tp.extractWORDS())
+        except Exception:
+            res = None
+    doc._ocr[page] = res
+    return res
+
+
+def ocr_page_text(doc: "Document", page: int) -> Optional[str]:
+    r = _ocr(doc, page)
+    return r[0] if r else None
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"\s+", "", s or "").lower()
+
+
+def _token_coverage(hay: str, quote: str) -> float:
+    toks = [t for t in re.findall(r"[a-z0-9.,/%-]+", clean(quote).lower()) if len(t) >= 2]
+    if not toks:
+        return 0.0
+    have = set(re.findall(r"[a-z0-9.,/%-]+", clean(hay).lower()))
+    return sum(1 for t in toks if t in have) / len(toks)
+
+
+def _contains(hay: str, quote: str, ocr: bool = False) -> bool:
+    """Short or numeric quotes must match as whole tokens ('40' is not found inside '4000');
+    longer quotes are compared with all whitespace removed (robust to line wrapping)."""
+    q = clean(quote).lower()
+    if not q:
+        return False
+    if len(q) <= 8 or re.fullmatch(r"[\d,.\s%-]+", q):
+        pat = r"(?<![0-9a-z.,])" + re.escape(q).replace(r"\ ", r"\s+") + r"(?![0-9a-z]|[.,][0-9])"
+        return re.search(pat, clean(hay).lower()) is not None
+    if _squash(q) in _squash(hay):
+        return True
+    # OCR reads wrapped table cells out of order: accept long text if nearly all its words are on the page
+    return ocr and len(q.split()) >= 3 and _token_coverage(hay, q) >= 0.85
+
+
+def locate(doc: "Document", page: Optional[int], text: str, want_bbox: bool = True) -> tuple[bool, Optional[list[float]], Optional[str]]:
+    """Is `text` really printed on `page`? Returns (found, bbox, method) where method is 'text' or 'ocr'."""
+    if not clean(text) or doc.kind != "pdf":
+        return False, None, None
+    pages = [page] if page else list(range(1, len(doc.pages) + 1))
+    for p in pages:
+        if not (1 <= p <= len(doc.pages)):
+            continue
+        if doc.pages[p - 1].strip():
+            if _contains(doc.pages[p - 1], text):
+                return True, _bbox(doc, p, text, None) if want_bbox else None, "text"
+        else:
+            ocr = ocr_page_text(doc, p)
+            if ocr and _contains(ocr, text, ocr=True):
+                return True, _bbox(doc, p, text, "ocr") if want_bbox else None, "ocr"
+    return False, None, None
+
+
+def _bbox(doc: "Document", page: int, text: str, method: Optional[str]) -> Optional[list[float]]:
+    try:
+        if method == "ocr":
+            r = _ocr(doc, page)
+            toks = clean(text).split()
+            if not r or not toks:
+                return None
+            words = r[1]
+            for i, w in enumerate(words):
+                if _squash(w[4]) == _squash(toks[0]):
+                    span = words[i:i + len(toks)]
+                    return [min(x[0] for x in span), min(x[1] for x in span), max(x[2] for x in span), max(x[3] for x in span)]
+            return None
+        with pymupdf.open(doc.path) as pdf:
+            hits = pdf[page - 1].search_for(clean(text)[:80])
+            if not hits:
+                return None
+            r = hits[0]
+            for h in hits[1:]:
+                if abs(h.y0 - r.y1) < 20:
+                    r |= h
+            return [r.x0, r.y0, r.x1, r.y1]
+    except Exception:
+        return None

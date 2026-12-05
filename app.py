@@ -10,7 +10,7 @@ import streamlit as st
 
 from backend.extract import load_document
 from backend.normalize import fmt_inr
-from backend.orchestrator import case_files, run_case
+from backend.orchestrator import case_files, resolve_mode, run_case
 from backend.report import to_markdown
 from backend import llm
 
@@ -72,7 +72,8 @@ with st.sidebar:
     if mode == "Sample case":
         labels = {"case_a_alpha_transformers": "A · Project Alpha transformers (issues)",
                   "case_b_clean": "B · Clean case (should find nothing)",
-                  "case_c_ups_heldout": "C · UPS package (held-out layout)"}
+                  "case_c_ups_heldout": "C · UPS package (held-out layout)",
+                  "case_d_scanned_delivery": "D · Scanned delivery note"}
         case = st.selectbox("Case", sorted(p.name for p in CASES.iterdir() if p.is_dir()),
                             format_func=lambda x: labels.get(x, x))
         for p in case_files(CASES / case):
@@ -90,6 +91,14 @@ with st.sidebar:
             files.append((dest, None if t == "auto" else t, u.name))
         case_id = "uploaded case"
     checks = st.multiselect("Specialists", ["invoice", "spec", "supplier_risk"], default=["invoice", "spec", "supplier_risk"])
+    ai_ok = llm.available()
+    mode_labels = {"rules": "Rules only", "hybrid": "Hybrid: AI reads what rules can't", "ai": "AI-first reading"}
+    opts = list(mode_labels) if ai_ok else ["rules"]
+    mode = st.radio("Reading mode", opts, index=opts.index(resolve_mode(None)) if resolve_mode(None) in opts else 0,
+                    format_func=lambda m: mode_labels[m])
+    if not ai_ok:
+        st.caption("Set GEMINI_API_KEY to enable the hybrid and AI-first modes.")
+    ai_review = st.checkbox("AI Reviewer (open-ended issues)", value=ai_ok and mode != "rules", disabled=not ai_ok or mode == "rules")
     go = st.button("▶ Run investigation", type="primary", use_container_width=True, disabled=not files)
     st.divider()
     st.caption(f"Model: {llm.model_label()}")
@@ -108,8 +117,9 @@ if go:
                 st.write(f"📄 {name} → **{docs[-1].doc_type}**")
             except ValueError as e:
                 st.error(str(e))
-        st.write("🛡️ Injection guard → 🧾 Invoice Investigator → 📐 SpecCheck → 🚚 Supplier Risk → 🔁 Red Team")
-        rep = run_case(case_id, docs, set(checks))
+        st.write(("🤖 AI reader → " if mode != "rules" else "") + "🛡️ Injection guard → 🧾 Invoice Investigator → "
+                 "📐 SpecCheck → 🚚 Supplier Risk → " + ("💡 AI Reviewer → " if ai_review and mode != "rules" else "") + "🔁 Red Team")
+        rep = run_case(case_id, docs, set(checks), mode=mode, ai_review=ai_review)
         st.session_state["report"] = rep
         st.session_state["docs"] = {d.name: d.path for d in docs}
         status.update(label=f"Done in {rep.runtime_ms:.0f} ms", state="complete", expanded=False)
@@ -122,6 +132,13 @@ paths = st.session_state["docs"]
 
 # ---------------- headline ----------------
 st.markdown(f'<div class="px-head">{rep.headline}</div>', unsafe_allow_html=True)
+mode_txt = {"rules": "Rules only", "hybrid": "Hybrid", "ai": "AI-first"}.get(rep.mode, rep.mode)
+ai_docs = [d["name"] for d in rep.documents if d.get("read_by") in ("ai", "rules+ai")]
+u = rep.ai_usage or {}
+st.caption(f"Reading mode: **{mode_txt}**" + (f" · AI read: {', '.join(ai_docs)}" if ai_docs else "")
+           + (f" · AI calls {u.get('calls', 0)}, tokens {u.get('prompt_tokens', 0):,} in / {u.get('output_tokens', 0):,} out"
+              + (f", ≈ ${u['estimated_cost_usd']}" if u.get("estimated_cost_usd") is not None else "") if u else "")
+           + f" · {rep.runtime_ms / 1000:.1f} s")
 st.write("")
 m = rep.money
 inv = next((a for a in rep.agents if a.agent == "invoice_investigator"), None)
@@ -181,8 +198,9 @@ with tabs[0]:
                             f"Human review required: **{'yes' if f.human_review_required else 'no'}**")
                 st.markdown("**Evidence**")
                 for e in f.evidence:
-                    tick = "✅" if e.verified else "⚠️"
-                    st.caption(f"{tick} {e.document} · {e.location}")
+                    tick = "✅" if e.verified else ("❔" if e.verified is None else "⚠️")
+                    tags = (" · read by AI" if e.read_by == "ai" else "") + (" · confirmed by OCR" if e.verified_by == "ocr" else "")
+                    st.caption(f"{tick} {e.document} · {e.location}{tags}")
                     path = paths.get(e.document)
                     if path and path.endswith(".pdf") and e.page:
                         boxes = (tuple(e.bbox),) if e.bbox else tuple()
@@ -228,6 +246,10 @@ with tabs[3]:
     kpi(cc[2], "Accepted", str(s["accepted"]), "#1A7F37")
     kpi(cc[3], "Challenged", str(s["challenged"]), "#B42318" if s["challenged"] else "#1A7F37")
     st.write("")
+    if rep.rejected_ai_proposals:
+        with st.expander(f"🚫 {len(rep.rejected_ai_proposals)} AI proposal(s) rejected as unsupported"):
+            for f in rep.rejected_ai_proposals:
+                st.markdown(f"- **{f.issue_type}**: {f.summary}  \n  _{'; '.join(f.red_team.notes[:2])}_")
     st.markdown("**Agent trail**")
     st.dataframe([{"time (UTC)": e.ts[11:23], "agent": e.actor, "action": e.action, "detail": e.detail,
                    "ms": e.duration_ms} for e in rep.action_log], use_container_width=True, hide_index=True)

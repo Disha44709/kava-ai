@@ -1,0 +1,667 @@
+{
+  "provider": "SIMULATED perfect reader - plumbing check, NOT a model measurement",
+  "modes_skipped_no_ai_key": [],
+  "cases": 24,
+  "stress_cases": 20,
+  "scan_fraction": 0.4,
+  "results": {
+    "rules": {
+      "cases": 24,
+      "expected": 49,
+      "found": 45,
+      "missed": 4,
+      "false_alarms": 0,
+      "unsupported": 0,
+      "ai_proposals_kept": 0,
+      "findings": 98,
+      "review": 22,
+      "spec_ok": 54,
+      "spec_total": 54,
+      "hold_ok": 4,
+      "hold_checked": 4,
+      "recall": 0.9184,
+      "spec_accuracy": 1.0,
+      "review_rate": 0.224,
+      "median_ms_per_case": 841.0,
+      "ai_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "per_case": {
+        "case_a_alpha_transformers": {
+          "found": 6,
+          "expected": 6,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_b_clean": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_c_ups_heldout": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_d_scanned_delivery": {
+          "found": 4,
+          "expected": 6,
+          "missed": [
+            "QTY_BILLED_ABOVE_DELIVERED",
+            "QTY_BILLED_ABOVE_DELIVERED"
+          ],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "stress_000": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_001": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_002": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_003": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_004": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_005": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_006": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_007": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_008": {
+          "found": 2,
+          "expected": 3,
+          "missed": [
+            "QTY_BILLED_ABOVE_DELIVERED"
+          ],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_009": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_010": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_011": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_012": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_013": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_014": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_015": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_016": {
+          "found": 2,
+          "expected": 3,
+          "missed": [
+            "QTY_BILLED_ABOVE_DELIVERED"
+          ],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_017": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_018": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_019": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        }
+      }
+    },
+    "hybrid": {
+      "cases": 24,
+      "expected": 49,
+      "found": 49,
+      "missed": 0,
+      "false_alarms": 0,
+      "unsupported": 0,
+      "ai_proposals_kept": 0,
+      "findings": 104,
+      "review": 32,
+      "spec_ok": 54,
+      "spec_total": 54,
+      "hold_ok": 4,
+      "hold_checked": 4,
+      "recall": 1.0,
+      "spec_accuracy": 1.0,
+      "review_rate": 0.308,
+      "median_ms_per_case": 852.7,
+      "ai_calls": 41,
+      "prompt_tokens": 47035,
+      "output_tokens": 20500,
+      "estimated_cost_usd": null,
+      "per_case": {
+        "case_a_alpha_transformers": {
+          "found": 6,
+          "expected": 6,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_b_clean": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_c_ups_heldout": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_d_scanned_delivery": {
+          "found": 6,
+          "expected": 6,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "stress_000": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_001": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_002": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_003": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_004": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_005": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_006": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_007": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_008": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_009": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_010": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_011": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_012": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_013": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_014": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_015": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_016": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_017": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_018": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_019": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        }
+      }
+    },
+    "ai": {
+      "cases": 24,
+      "expected": 49,
+      "found": 49,
+      "missed": 0,
+      "false_alarms": 0,
+      "unsupported": 0,
+      "ai_proposals_kept": 0,
+      "findings": 104,
+      "review": 32,
+      "spec_ok": 54,
+      "spec_total": 54,
+      "hold_ok": 4,
+      "hold_checked": 4,
+      "recall": 1.0,
+      "spec_accuracy": 1.0,
+      "review_rate": 0.308,
+      "median_ms_per_case": 1885.9,
+      "ai_calls": 137,
+      "prompt_tokens": 274360,
+      "output_tokens": 68500,
+      "estimated_cost_usd": null,
+      "per_case": {
+        "case_a_alpha_transformers": {
+          "found": 6,
+          "expected": 6,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_b_clean": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_c_ups_heldout": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "case_d_scanned_delivery": {
+          "found": 6,
+          "expected": 6,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": true
+        },
+        "stress_000": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_001": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_002": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_003": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_004": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_005": {
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_006": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_007": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_008": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_009": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_010": {
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_011": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_012": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_013": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_014": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_015": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_016": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_017": {
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_018": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        },
+        "stress_019": {
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "false_alarms": [],
+          "unsupported": 0,
+          "hold_ok": null
+        }
+      }
+    }
+  }
+}

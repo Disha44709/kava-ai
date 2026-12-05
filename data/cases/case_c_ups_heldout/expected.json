@@ -1,0 +1,29 @@
+{
+  "invoice": [
+    {
+      "issue_type": "QTY_BILLED_ABOVE_ORDERED",
+      "amount": 410000
+    },
+    {
+      "issue_type": "PO_RATE_ABOVE_QUOTE",
+      "amount": 130000
+    }
+  ],
+  "spec": {
+    "Rated output": "COMPLIANT",
+    "Output power factor": "COMPLIANT",
+    "Efficiency in double-conversion mode": "COMPLIANT",
+    "Input current THD": "COMPLIANT",
+    "Input voltage": "COMPLIANT",
+    "Battery autonomy at full load": "NON_COMPLIANT",
+    "Acoustic noise at 1 m": "NON_COMPLIANT",
+    "Operating temperature": "COMPLIANT",
+    "Cabinet depth": "COMPLIANT"
+  },
+  "security_alerts": 0,
+  "hold_amount": 483800,
+  "allowed_extra": [
+    "OVER_DELIVERY",
+    "CHARGE_WITHIN_TERMS"
+  ]
+}

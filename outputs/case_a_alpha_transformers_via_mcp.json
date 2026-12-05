@@ -1,6 +1,6 @@
 {
   "case_id": "case_a_alpha_transformers",
-  "generated_at": "2026-12-05T11:43:25+00:00",
+  "generated_at": "2026-12-05T13:37:04+00:00",
   "overall_status": "REQUIRES_REVIEW",
   "headline": "Hold ₹1,22,78,844 of ₹1,22,78,844 · 6 commercial issue(s) · 5 of 15 spec parameters need action · 1 security alert(s)",
   "documents": [
@@ -9,6 +9,8 @@
       "type": "delivery_history",
       "pages_or_sheets": 1,
       "tables": 1,
+      "read_by": "rules",
+      "scanned": false,
       "warnings": []
     },
     {
@@ -16,6 +18,8 @@
       "type": "delivery_note",
       "pages_or_sheets": 1,
       "tables": 1,
+      "read_by": "rules",
+      "scanned": false,
       "warnings": []
     },
     {
@@ -23,6 +27,8 @@
       "type": "invoice",
       "pages_or_sheets": 1,
       "tables": 1,
+      "read_by": "rules",
+      "scanned": false,
       "warnings": []
     },
     {
@@ -30,6 +36,8 @@
       "type": "invoice_register",
       "pages_or_sheets": 1,
       "tables": 1,
+      "read_by": "rules",
+      "scanned": false,
       "warnings": []
     },
     {
@@ -37,6 +45,8 @@
       "type": "spec",
       "pages_or_sheets": 1,
       "tables": 1,
+      "read_by": "rules",
+      "scanned": false,
       "warnings": []
     },
     {
@@ -44,6 +54,8 @@
       "type": "purchase_order",
       "pages_or_sheets": 1,
       "tables": 1,
+      "read_by": "rules",
+      "scanned": false,
       "warnings": []
     },
     {
@@ -51,6 +63,8 @@
       "type": "datasheet",
       "pages_or_sheets": 1,
       "tables": 1,
+      "read_by": "rules",
+      "scanned": false,
       "warnings": []
     },
     {
@@ -58,6 +72,8 @@
       "type": "quotation",
       "pages_or_sheets": 1,
       "tables": 1,
+      "read_by": "rules",
+      "scanned": false,
       "warnings": []
     }
   ],
@@ -91,7 +107,9 @@
                 184.4013214111328,
                 119.44805908203125
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "invoice_register.xlsx",
@@ -101,7 +119,9 @@
               "sheet": "AP Register",
               "row": 4,
               "bbox": null,
-              "verified": true
+              "verified": true,
+              "verified_by": "sheet",
+              "read_by": "rules"
             }
           ],
           "calculation": {
@@ -152,7 +172,9 @@
                 403.1878356933594,
                 411.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "delivery_note.pdf",
@@ -167,7 +189,9 @@
                 543.9212036132812,
                 351.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "purchase_order.pdf",
@@ -182,7 +206,9 @@
                 403.1878356933594,
                 429.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "invoice.pdf",
@@ -197,7 +223,9 @@
                 473.5545349121094,
                 411.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": {
@@ -247,7 +275,9 @@
                 473.5545349121094,
                 465.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "purchase_order.pdf",
@@ -262,7 +292,9 @@
                 473.5545349121094,
                 483.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "supplier_quotation.pdf",
@@ -277,7 +309,9 @@
                 473.5545349121094,
                 447.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": {
@@ -328,7 +362,9 @@
                 403.1878356933594,
                 519.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "delivery_note.pdf",
@@ -343,7 +379,9 @@
                 543.9212036132812,
                 423.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "purchase_order.pdf",
@@ -358,7 +396,9 @@
                 403.1878356933594,
                 537.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "invoice.pdf",
@@ -373,7 +413,9 @@
                 473.5545349121094,
                 519.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": {
@@ -422,7 +464,9 @@
                 543.9212036132812,
                 519.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "invoice.pdf",
@@ -437,7 +481,9 @@
                 403.1878356933594,
                 519.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "invoice.pdf",
@@ -452,7 +498,9 @@
                 473.5545349121094,
                 519.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": {
@@ -501,7 +549,9 @@
                 262.4544372558594,
                 561.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "invoice.pdf",
@@ -516,7 +566,9 @@
                 543.9212036132812,
                 561.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "purchase_order.pdf",
@@ -531,7 +583,9 @@
                 325.4673156738281,
                 581.3760375976562
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": {
@@ -610,7 +664,7 @@
         "invoice_number": "INV-KPS-2026-0931"
       },
       "model": "deterministic rules (no LLM)",
-      "runtime_ms": 0.9,
+      "runtime_ms": 1.1,
       "errors": []
     },
     {
@@ -644,7 +698,9 @@
                 530.0787353515625,
                 453.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "supplier_datasheet.pdf",
@@ -659,7 +715,9 @@
                 530.0787353515625,
                 386.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": null,
@@ -703,7 +761,9 @@
                 530.0787353515625,
                 471.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "supplier_datasheet.pdf",
@@ -718,7 +778,9 @@
                 530.0787353515625,
                 404.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": null,
@@ -762,7 +824,9 @@
                 530.0787353515625,
                 489.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "supplier_datasheet.pdf",
@@ -777,7 +841,9 @@
                 530.0787353515625,
                 422.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": null,
@@ -821,7 +887,9 @@
                 303.30706787109375,
                 507.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "project_spec.pdf",
@@ -836,7 +904,9 @@
                 530.0787353515625,
                 507.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": null,
@@ -880,7 +950,9 @@
                 530.0787353515625,
                 561.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "supplier_datasheet.pdf",
@@ -895,7 +967,9 @@
                 530.0787353515625,
                 476.68505859375
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": null,
@@ -938,7 +1012,9 @@
                   530.0787353515625,
                   309.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -953,7 +1029,9 @@
                   530.0787353515625,
                   242.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -980,7 +1058,9 @@
                   530.0787353515625,
                   327.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -995,7 +1075,9 @@
                   530.0787353515625,
                   260.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1022,7 +1104,9 @@
                   530.0787353515625,
                   345.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1037,7 +1121,9 @@
                   530.0787353515625,
                   278.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1064,7 +1150,9 @@
                   530.0787353515625,
                   363.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1079,7 +1167,9 @@
                   530.0787353515625,
                   296.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1106,7 +1196,9 @@
                   530.0787353515625,
                   381.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1121,7 +1213,9 @@
                   530.0787353515625,
                   314.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1148,7 +1242,9 @@
                   530.0787353515625,
                   399.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1163,7 +1259,9 @@
                   530.0787353515625,
                   332.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1190,7 +1288,9 @@
                   530.0787353515625,
                   417.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1205,7 +1305,9 @@
                   530.0787353515625,
                   350.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1232,7 +1334,9 @@
                   530.0787353515625,
                   435.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1247,7 +1351,9 @@
                   530.0787353515625,
                   368.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1274,7 +1380,9 @@
                   530.0787353515625,
                   453.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1289,7 +1397,9 @@
                   530.0787353515625,
                   386.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1316,7 +1426,9 @@
                   530.0787353515625,
                   471.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1331,7 +1443,9 @@
                   530.0787353515625,
                   404.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1358,7 +1472,9 @@
                   530.0787353515625,
                   489.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1373,7 +1489,9 @@
                   530.0787353515625,
                   422.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1400,7 +1518,9 @@
                   303.30706787109375,
                   507.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "project_spec.pdf",
@@ -1415,7 +1535,9 @@
                   530.0787353515625,
                   507.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1442,7 +1564,9 @@
                   530.0787353515625,
                   525.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1457,7 +1581,9 @@
                   530.0787353515625,
                   440.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1484,7 +1610,9 @@
                   530.0787353515625,
                   543.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1499,7 +1627,9 @@
                   530.0787353515625,
                   458.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           },
@@ -1526,7 +1656,9 @@
                   530.0787353515625,
                   561.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               },
               {
                 "document": "supplier_datasheet.pdf",
@@ -1541,7 +1673,9 @@
                   530.0787353515625,
                   476.68505859375
                 ],
-                "verified": null
+                "verified": null,
+                "verified_by": null,
+                "read_by": "rules"
               }
             ]
           }
@@ -1564,7 +1698,9 @@
               "sheet": null,
               "row": null,
               "bbox": null,
-              "verified": null
+              "verified": null,
+              "verified_by": null,
+              "read_by": "rules"
             },
             {
               "document": "purchase_order.pdf",
@@ -1579,13 +1715,15 @@
                 192.0877227783203,
                 309.68505859375
               ],
-              "verified": null
+              "verified": null,
+              "verified_by": null,
+              "read_by": "rules"
             }
           ]
         }
       },
       "model": "deterministic rules (no LLM)",
-      "runtime_ms": 2.7,
+      "runtime_ms": 2.8,
       "errors": []
     },
     {
@@ -1616,7 +1754,9 @@
                 159.9033203125,
                 191.44805908203125
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             },
             {
               "document": "delivery_note.pdf",
@@ -1631,7 +1771,9 @@
                 122.38233947753906,
                 137.44805908203125
               ],
-              "verified": true
+              "verified": true,
+              "verified_by": "text",
+              "read_by": "rules"
             }
           ],
           "calculation": null,
@@ -1674,7 +1816,9 @@
               "sheet": "History",
               "row": 6,
               "bbox": null,
-              "verified": true
+              "verified": true,
+              "verified_by": "sheet",
+              "read_by": "rules"
             },
             {
               "document": "delivery_history.xlsx",
@@ -1684,7 +1828,9 @@
               "sheet": "History",
               "row": 10,
               "bbox": null,
-              "verified": true
+              "verified": true,
+              "verified_by": "sheet",
+              "read_by": "rules"
             },
             {
               "document": "delivery_history.xlsx",
@@ -1694,7 +1840,9 @@
               "sheet": "History",
               "row": 5,
               "bbox": null,
-              "verified": true
+              "verified": true,
+              "verified_by": "sheet",
+              "read_by": "rules"
             }
           ],
           "calculation": null,
@@ -1731,7 +1879,7 @@
         }
       },
       "model": "deterministic rules (no LLM)",
-      "runtime_ms": 2.0,
+      "runtime_ms": 2.1,
       "errors": []
     },
     {
@@ -1747,12 +1895,13 @@
           "calculations_matched": 6,
           "accepted": 14,
           "challenged": 0,
-          "needs_human_review": 0
+          "needs_human_review": 0,
+          "ai_proposals_rejected": 0
         },
         "challenges": []
       },
       "model": "deterministic rules (no LLM)",
-      "runtime_ms": 9.3,
+      "runtime_ms": 9.5,
       "errors": []
     }
   ],
@@ -1832,7 +1981,9 @@
             530.7427368164062,
             684.1285400390625
           ],
-          "verified": true
+          "verified": true,
+          "verified_by": "text",
+          "read_by": "rules"
         }
       ],
       "calculation": null,
@@ -1852,106 +2003,112 @@
   ],
   "supplier_query_draft": "Subject: Clarifications needed - INV-KPS-2026-0931 against PO-ALPHA-0457\n\nDear Sir/Madam,\n\nWhile reviewing INV-KPS-2026-0931 against PO-ALPHA-0457, the delivery records and the project specification, we found the points below. Please clarify or send corrected documents.\n\nCommercial:\n- 'CBL-XLPE-300': invoiced 1200 m but the delivery note records 1080. (difference INR 1,74,000)\n- 'CT-PERF-600': billed at 1240 per m but the agreed PO rate is 1180. (difference INR 27,000)\n- 'ACC-TERM-300': invoiced 48 Sets but the delivery note records 40. (difference INR 18,800)\n- 'ACC-TERM-300': line amount 122800 does not equal 48 x 2350 = 112800. (difference INR 10,000)\n- Invoice adds 'Freight and handling charges' (85000) but purchase_order.pdf says freight is included in the price. (difference INR 85,000)\n\nTechnical (datasheet vs specification):\n- Winding temperature rise: specification requires <= 90 K; datasheet states '100 K'.\n- Efficiency at 50% load, unity PF: specification requires >= 99.0 %; datasheet states '98.85 %'.\n- Enclosure degree of protection: specification requires IP31 minimum; datasheet states 'IP21 standard, IP31 on request'.\n- Partial discharge: specification requires <= 10 pC; datasheet does not state a value.\n- Environmental, climatic and fire class: specification requires E2, C2, F1; datasheet states 'E2 / C2'.\n\nPayment of the disputed portion is on hold until these points are resolved.\n\nRegards,\nProcurement team\n\n[DRAFT generated by ProcureX - review and edit before sending. Not sent automatically.]",
   "limitations": [
-    "Scanned/image-only PDFs are not OCR'd; the system reports them instead of guessing.",
+    "Rules mode: scanned PDFs and unfamiliar layouts are reported as unreadable rather than guessed. Hybrid/AI modes (GEMINI_API_KEY) can read them.",
     "Line items are matched by item code, then description similarity; weak matches are sent for review.",
     "Supplier-risk statistics describe the supplied history only and are not forecasts.",
-    "The system recommends; it never approves payments, rejects suppliers or sends messages.",
-    "Running without an LLM: unusual layouts or wording may produce MISSING/REVIEW rather than a match. Set GEMINI_API_KEY to enable match assistance."
+    "The system recommends; it never approves payments, rejects suppliers or sends messages."
   ],
   "action_log": [
     {
-      "ts": "2026-12-05T11:43:25.392+00:00",
+      "ts": "2026-12-05T13:37:04.038+00:00",
+      "actor": "manager",
+      "action": "mode",
+      "detail": "rules",
+      "duration_ms": null
+    },
+    {
+      "ts": "2026-12-05T13:37:04.038+00:00",
       "actor": "manager",
       "action": "ingest",
       "detail": "delivery_history.xlsx -> delivery_history (1 page(s)/sheet(s), 1 table(s))",
       "duration_ms": null
     },
     {
-      "ts": "2026-12-05T11:43:25.392+00:00",
+      "ts": "2026-12-05T13:37:04.038+00:00",
       "actor": "manager",
       "action": "ingest",
       "detail": "delivery_note.pdf -> delivery_note (1 page(s)/sheet(s), 1 table(s))",
       "duration_ms": null
     },
     {
-      "ts": "2026-12-05T11:43:25.392+00:00",
+      "ts": "2026-12-05T13:37:04.038+00:00",
       "actor": "manager",
       "action": "ingest",
       "detail": "invoice.pdf -> invoice (1 page(s)/sheet(s), 1 table(s))",
       "duration_ms": null
     },
     {
-      "ts": "2026-12-05T11:43:25.392+00:00",
+      "ts": "2026-12-05T13:37:04.038+00:00",
       "actor": "manager",
       "action": "ingest",
       "detail": "invoice_register.xlsx -> invoice_register (1 page(s)/sheet(s), 1 table(s))",
       "duration_ms": null
     },
     {
-      "ts": "2026-12-05T11:43:25.392+00:00",
+      "ts": "2026-12-05T13:37:04.038+00:00",
       "actor": "manager",
       "action": "ingest",
       "detail": "project_spec.pdf -> spec (1 page(s)/sheet(s), 1 table(s))",
       "duration_ms": null
     },
     {
-      "ts": "2026-12-05T11:43:25.392+00:00",
+      "ts": "2026-12-05T13:37:04.038+00:00",
       "actor": "manager",
       "action": "ingest",
       "detail": "purchase_order.pdf -> purchase_order (1 page(s)/sheet(s), 1 table(s))",
       "duration_ms": null
     },
     {
-      "ts": "2026-12-05T11:43:25.392+00:00",
+      "ts": "2026-12-05T13:37:04.038+00:00",
       "actor": "manager",
       "action": "ingest",
       "detail": "supplier_datasheet.pdf -> datasheet (1 page(s)/sheet(s), 1 table(s))",
       "duration_ms": null
     },
     {
-      "ts": "2026-12-05T11:43:25.392+00:00",
+      "ts": "2026-12-05T13:37:04.038+00:00",
       "actor": "manager",
       "action": "ingest",
       "detail": "supplier_quotation.pdf -> quotation (1 page(s)/sheet(s), 1 table(s))",
       "duration_ms": null
     },
     {
-      "ts": "2026-12-05T11:43:25.407+00:00",
+      "ts": "2026-12-05T13:37:04.053+00:00",
       "actor": "injection_guard",
       "action": "scan",
       "detail": "8 documents scanned, 1 alert(s)",
-      "duration_ms": 15.0
+      "duration_ms": 15.1
     },
     {
-      "ts": "2026-12-05T11:43:25.408+00:00",
+      "ts": "2026-12-05T13:37:04.054+00:00",
       "actor": "invoice_investigator",
       "action": "three_way_match",
       "detail": "6 finding(s), status ISSUES_FOUND",
-      "duration_ms": 1.0
+      "duration_ms": 1.1
     },
     {
-      "ts": "2026-12-05T11:43:25.411+00:00",
+      "ts": "2026-12-05T13:37:04.057+00:00",
       "actor": "speccheck",
       "action": "compare_parameters",
       "detail": "15 parameters: {'COMPLIANT': 10, 'NON_COMPLIANT': 2, 'MISSING': 2, 'REVIEW': 1}",
-      "duration_ms": 2.8
+      "duration_ms": 2.9
     },
     {
-      "ts": "2026-12-05T11:43:25.413+00:00",
+      "ts": "2026-12-05T13:37:04.059+00:00",
       "actor": "supplier_risk",
       "action": "delivery_reliability",
       "detail": "2 finding(s)",
-      "duration_ms": 2.0
+      "duration_ms": 2.1
     },
     {
-      "ts": "2026-12-05T11:43:25.423+00:00",
+      "ts": "2026-12-05T13:37:04.069+00:00",
       "actor": "red_team",
       "action": "verify",
       "detail": "35/35 citations confirmed, 6/6 calculations reproduced, 0 challenged",
-      "duration_ms": 9.4
+      "duration_ms": 9.5
     },
     {
-      "ts": "2026-12-05T11:43:25.423+00:00",
+      "ts": "2026-12-05T13:37:04.069+00:00",
       "actor": "manager",
       "action": "report",
       "detail": "payment recommendation and draft supplier query prepared (not sent)",
@@ -1959,5 +2116,8 @@
     }
   ],
   "model": "deterministic rules (no LLM)",
-  "runtime_ms": 30.4
+  "mode": "rules",
+  "ai_usage": {},
+  "rejected_ai_proposals": [],
+  "runtime_ms": 31.1
 }

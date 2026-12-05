@@ -10,7 +10,14 @@ ICON = {"CRITICAL": "🟥", "HIGH": "🟧", "MEDIUM": "🟨", "LOW": "🟦", "IN
 def to_markdown(r: CaseReport) -> str:
     L = [f"# ProcureX investigation - {r.case_id}", "",
          f"**Status:** {r.overall_status}  ", f"**Summary:** {r.headline}  ",
-         f"**Generated:** {r.generated_at} · **Model:** {r.model} · **Run time:** {r.runtime_ms:.0f} ms", ""]
+         f"**Generated:** {r.generated_at} · **Reading mode:** {r.mode} · **Model:** {r.model} · **Run time:** {r.runtime_ms:.0f} ms", ""]
+    if r.ai_usage:
+        u = r.ai_usage
+        L += [f"AI usage: {u.get('calls', 0)} call(s), {u.get('prompt_tokens', 0):,} input / {u.get('output_tokens', 0):,} output tokens"
+              + (f", estimated ${u['estimated_cost_usd']}" if u.get("estimated_cost_usd") is not None else "") + ".", ""]
+    ai_docs = [d["name"] for d in r.documents if d.get("read_by") in ("ai", "rules+ai")]
+    if ai_docs:
+        L += [f"Read by AI: {', '.join(ai_docs)}.", ""]
     m = r.money
     if m:
         L += ["## Payment recommendation", "", m.get("recommendation", ""), "",
@@ -57,6 +64,9 @@ def to_markdown(r: CaseReport) -> str:
             for e in f.evidence:
                 L.append(f"- 📄 {e.document} - {e.location}: \"{e.extracted_text[:160]}\"" + (" ✓" if e.verified else ""))
             L.append("")
+    if r.rejected_ai_proposals:
+        L += ["## AI proposals rejected by the Red Team (unsupported)", ""]
+        L += [f"- {f.issue_type}: {f.summary} ({'; '.join(f.red_team.notes[:1])})" for f in r.rejected_ai_proposals] + [""]
     if r.supplier_query_draft:
         L += ["## Draft supplier query (not sent)", "", "```", r.supplier_query_draft, "```", ""]
     L += ["## Limitations", ""] + [f"- {x}" for x in r.limitations] + ["", "## Action log", ""]

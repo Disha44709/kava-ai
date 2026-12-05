@@ -55,9 +55,10 @@ def scan(doc: Document, start_id: int = 1) -> list[Finding]:
         for sent in chunks:
             low = sent.lower()
             hits = [label for pat, label in PATTERNS if re.search(pat, low)]
-            if not hits or sent in seen:
+            sq = re.sub(r"\s+", "", low)
+            if not hits or any(sq in x or x in sq for x in seen):
                 continue
-            seen.add(sent)
+            seen.add(sq)
             tiny = [s for s in small if s[0] == pno and s[1][:25].lower() in low]
             font_note = f" Printed in {tiny[0][3]:.1f} pt small print." if tiny else ""
             ev = doc.evidence(sent[:300], page=pno if doc.kind == "pdf" else None,
