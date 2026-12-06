@@ -250,8 +250,8 @@ outputs/                    example JSON report, stress-test and benchmark resul
 
 ## Team
 
-| Name | Affiliation | Role |
-|---|---|---|
-| _fill in_ | _college / company_ | Documents & finance agent |
-| _fill in_ | _college / company_ | AI & technical checks |
-| _fill in_ | _college / company_ | Product, MCP & integration |
+| Team member |
+|---|
+| Atharva Shetwe |
+| Disha Agrawal |
+| Prakrati Narvariya |
